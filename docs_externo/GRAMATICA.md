@@ -7,14 +7,14 @@ Os conjuntos e a tabela foram calculados à mão e conferidos com um programa au
 ## 1. Convenções
 
 - Não-terminais em minúsculas, como `cmds` e `expr'`.
-- Terminais são as palavras reservadas, os operadores e os delimitadores escritos como aparecem no programa (`inicio`, `:=`, `;`), mais quatro **classes de token** do analisador léxico: `id`, `num_int`, `num_real` e `texto`.
+- Terminais são as palavras reservadas, os operadores e os delimitadores escritos como aparecem no programa (`jornada`, `:=`, `;`), mais quatro **classes de token** do analisador léxico: `id`, `num_int`, `num_real` e `texto`.
 - `ε` é a palavra vazia e `$` é o fim do arquivo (token `T_EOF`).
 - O símbolo inicial é `programa`.
 
 ## 2. A gramática
 
 ```
-(1)  programa  → inicio cmds fim
+(1)  programa  → jornada cmds fimjornada
 (2)  cmds      → cmd cmds
 (3)  cmds      → ε
 (4)  cmd       → decl
@@ -26,13 +26,13 @@ Os conjuntos e a tabela foram calculados à mão e conferidos com um programa au
 (10) tipo      → inteiro
 (11) tipo      → real
 (12) atrib     → id := expr ;
-(13) escrita   → escreva arg ;
+(13) escrita   → zoltraak arg ;
 (14) arg       → texto
 (15) arg       → expr
 (16) cond      → se rel entao cmds senao_opc fimse
 (17) senao_opc → senao cmds
 (18) senao_opc → ε
-(19) laco      → enquanto rel faca cmds fimenquanto
+(19) laco      → estude rel faca cmds fimestudo
 (20) rel       → expr oprel expr
 (21) oprel     → <
 (22) oprel     → >
@@ -58,17 +58,17 @@ Os conjuntos e a tabela foram calculados à mão e conferidos com um programa au
 Na forma compacta usada no roteiro:
 
 ```
-programa  → inicio cmds fim
+programa  → jornada cmds fimjornada
 cmds      → cmd cmds | ε
 cmd       → decl | atrib | escrita | cond | laco
 decl      → tipo id ;
 tipo      → inteiro | real
 atrib     → id := expr ;
-escrita   → escreva arg ;
+escrita   → zoltraak arg ;
 arg       → texto | expr
 cond      → se rel entao cmds senao_opc fimse
 senao_opc → senao cmds | ε
-laco      → enquanto rel faca cmds fimenquanto
+laco      → estude rel faca cmds fimestudo
 rel       → expr oprel expr
 oprel     → < | > | <= | >= | = | <>
 expr      → termo expr'
@@ -84,23 +84,23 @@ Os não-terminais `expr`, `expr'`, `termo`, `termo'` e `fator` formam a gramáti
 
 Na tabela, `ε` em FIRST significa que o não-terminal pode derivar a palavra vazia. Para abreviar, o conjunto
 
-> **SEG** = `{ enquanto, escreva, fim, fimenquanto, fimse, id, inteiro, real, se, senao }`
+> **SEG** = `{ estude, fimestudo, fimjornada, fimse, id, inteiro, real, se, senao, zoltraak }`
 
 é o FOLLOW de todos os não-terminais que representam um comando (`cmd`, `decl`, `atrib`, `escrita`, `cond` e `laco`). Ele é o FIRST de `cmds` (sem `ε`) mais o FOLLOW de `cmds`.
 
 | Não-terminal | FIRST | FOLLOW |
 |--------------|-------|--------|
-| `programa` | `inicio` | `$` |
-| `cmds` | `enquanto`, `escreva`, `id`, `inteiro`, `real`, `se`, `ε` | `fim`, `fimenquanto`, `fimse`, `senao` |
-| `cmd` | `enquanto`, `escreva`, `id`, `inteiro`, `real`, `se` | SEG |
+| `programa` | `jornada` | `$` |
+| `cmds` | `estude`, `id`, `inteiro`, `real`, `se`, `zoltraak`, `ε` | `fimestudo`, `fimjornada`, `fimse`, `senao` |
+| `cmd` | `estude`, `id`, `inteiro`, `real`, `se`, `zoltraak` | SEG |
 | `decl` | `inteiro`, `real` | SEG |
 | `tipo` | `inteiro`, `real` | `id` |
 | `atrib` | `id` | SEG |
-| `escrita` | `escreva` | SEG |
+| `escrita` | `zoltraak` | SEG |
 | `arg` | `(`, `-`, `id`, `num_int`, `num_real`, `texto` | `;` |
 | `cond` | `se` | SEG |
 | `senao_opc` | `senao`, `ε` | `fimse` |
-| `laco` | `enquanto` | SEG |
+| `laco` | `estude` | SEG |
 | `rel` | `(`, `-`, `id`, `num_int`, `num_real` | `entao`, `faca` |
 | `oprel` | `<`, `<=`, `<>`, `=`, `>`, `>=` | `(`, `-`, `id`, `num_int`, `num_real` |
 | `expr` | `(`, `-`, `id`, `num_int`, `num_real` | `)`, `;`, `<`, `<=`, `<>`, `=`, `>`, `>=`, `entao`, `faca` |
@@ -115,7 +115,7 @@ Como os conjuntos foram obtidos nos casos menos óbvios:
 - `FOLLOW(expr')` = `FOLLOW(expr)`, porque `expr'` aparece só no final de `expr → termo expr'` e de si mesmo.
 - `FOLLOW(termo)` = `FIRST(expr') − {ε}` ∪ `FOLLOW(expr)` e, como `expr'` pode ser vazio, entra `+` e `-`. `FOLLOW(termo')` = `FOLLOW(termo)`.
 - `FOLLOW(fator)` = `FIRST(termo') − {ε}` ∪ `FOLLOW(termo)`, o que acrescenta `*` e `/`.
-- `FOLLOW(cmds)` não tem `$`. Depois dos comandos sempre vem `fim`, `senao`, `fimse` ou `fimenquanto`. O arquivo só pode terminar depois do `fim` do programa.
+- `FOLLOW(cmds)` não tem `$`. Depois dos comandos sempre vem `fimjornada`, `senao`, `fimse` ou `fimestudo`. O arquivo só pode terminar depois do `fimjornada` do programa.
 
 ## 4. Tabela de análise LL(1)
 
@@ -125,25 +125,25 @@ Uma produção `A → α` é colocada na célula `M[A, t]` para todo `t` em FIRS
 
 | Nº | Produção | Escolhida quando o token atual é |
 |----|----------|----------------------------------|
-| 1 | `programa → inicio cmds fim` | `inicio` |
-| 2 | `cmds → cmd cmds` | `enquanto`, `escreva`, `id`, `inteiro`, `real`, `se` |
-| 3 | `cmds → ε` | `fim`, `fimenquanto`, `fimse`, `senao` |
+| 1 | `programa → jornada cmds fimjornada` | `jornada` |
+| 2 | `cmds → cmd cmds` | `estude`, `id`, `inteiro`, `real`, `se`, `zoltraak` |
+| 3 | `cmds → ε` | `fimestudo`, `fimjornada`, `fimse`, `senao` |
 | 4 | `cmd → decl` | `inteiro`, `real` |
 | 5 | `cmd → atrib` | `id` |
-| 6 | `cmd → escrita` | `escreva` |
+| 6 | `cmd → escrita` | `zoltraak` |
 | 7 | `cmd → cond` | `se` |
-| 8 | `cmd → laco` | `enquanto` |
+| 8 | `cmd → laco` | `estude` |
 | 9 | `decl → tipo id ;` | `inteiro`, `real` |
 | 10 | `tipo → inteiro` | `inteiro` |
 | 11 | `tipo → real` | `real` |
 | 12 | `atrib → id := expr ;` | `id` |
-| 13 | `escrita → escreva arg ;` | `escreva` |
+| 13 | `escrita → zoltraak arg ;` | `zoltraak` |
 | 14 | `arg → texto` | `texto` |
 | 15 | `arg → expr` | `(`, `-`, `id`, `num_int`, `num_real` |
 | 16 | `cond → se rel entao cmds senao_opc fimse` | `se` |
 | 17 | `senao_opc → senao cmds` | `senao` |
 | 18 | `senao_opc → ε` | `fimse` |
-| 19 | `laco → enquanto rel faca cmds fimenquanto` | `enquanto` |
+| 19 | `laco → estude rel faca cmds fimestudo` | `estude` |
 | 20 | `rel → expr oprel expr` | `(`, `-`, `id`, `num_int`, `num_real` |
 | 21 | `oprel → <` | `<` |
 | 22 | `oprel → >` | `>` |
@@ -170,14 +170,14 @@ Para cada não-terminal, as linhas da tabela acima que têm o mesmo lado esquerd
 ## 5. Por que a gramática é LL(1)
 
 1. **Sem recursão à esquerda.** As listas e as expressões foram escritas com `cmds → cmd cmds`, `expr'` e `termo'`, que são recursivas à direita. Nenhum não-terminal deriva a si mesmo como primeiro símbolo.
-2. **Fatorada.** Nenhum par de alternativas do mesmo não-terminal começa com o mesmo prefixo. As alternativas de `cmd`, por exemplo, começam por tokens diferentes (`inteiro`/`real`, `id`, `escreva`, `se`, `enquanto`).
+2. **Fatorada.** Nenhum par de alternativas do mesmo não-terminal começa com o mesmo prefixo. As alternativas de `cmd`, por exemplo, começam por tokens diferentes (`inteiro`/`real`, `id`, `zoltraak`, `se`, `estude`).
 3. **Alternativas com FIRST disjuntos.** Para cada não-terminal com mais de uma produção, os conjuntos FIRST das alternativas não têm elemento em comum:
-   - `cmd`: `{inteiro, real}`, `{id}`, `{escreva}`, `{se}`, `{enquanto}`.
+   - `cmd`: `{inteiro, real}`, `{id}`, `{zoltraak}`, `{se}`, `{estude}`.
    - `arg`: `{texto}` contra `{(, -, id, num_int, num_real}`.
    - `fator`: `{num_int}`, `{num_real}`, `{id}`, `{(}`, `{-}`.
    - `expr'` e `termo'`: `{+}`, `{-}` e `{*}`, `{/}`.
 4. **Produções com `ε` não colidem com as outras.** Quando um não-terminal pode derivar `ε`, o FIRST das outras alternativas não tem elemento em comum com o seu FOLLOW:
-   - `cmds`: `FIRST(cmd cmds)` = `{enquanto, escreva, id, inteiro, real, se}`; `FOLLOW(cmds)` = `{fim, fimenquanto, fimse, senao}`.
+   - `cmds`: `FIRST(cmd cmds)` = `{estude, id, inteiro, real, se, zoltraak}`; `FOLLOW(cmds)` = `{fimestudo, fimjornada, fimse, senao}`.
    - `senao_opc`: `FIRST(senao cmds)` = `{senao}`; `FOLLOW(senao_opc)` = `{fimse}`.
    - `expr'`: `{+, -}` contra `FOLLOW(expr')`, que não tem `+` nem `-`.
    - `termo'`: `{*, /}` contra `FOLLOW(termo')`, que não tem `*` nem `/`.
@@ -194,14 +194,14 @@ O analisador é de descida recursiva preditiva: há uma função para cada não-
 
 | Produção(ões) | Função em `sintatico.c` | Como decide |
 |---------------|-------------------------|-------------|
-| 1 `programa → inicio cmds fim` | `programa()` | `casar(T_INICIO)`, chama `cmds()`, `casar(T_FIM)` e depois `casar(T_EOF)` (nada pode vir depois do `fim`) |
-| 2, 3 `cmds → cmd cmds \| ε` | `cmds()` | Se o token é `fim`, `senao`, `fimse` ou `fimenquanto` (FOLLOW), devolve lista vazia (`ε`). Caso contrário, chama `cmd()` e liga o resto da lista em `prox` |
-| 4 a 8 `cmd → decl \| atrib \| escrita \| cond \| laco` | `cmd()` | `switch` no token atual: `inteiro`/`real` → `decl()`, `id` → `atrib()`, `escreva` → `escrita()`, `se` → `cond()`, `enquanto` → `laco()`. Qualquer outro token: erro "esperado um comando" |
+| 1 `programa → jornada cmds fimjornada` | `programa()` | `casar(T_INICIO)`, chama `cmds()`, `casar(T_FIM)` e depois `casar(T_EOF)` (nada pode vir depois do `fimjornada`) |
+| 2, 3 `cmds → cmd cmds \| ε` | `cmds()` | Se o token é `fimjornada`, `senao`, `fimse` ou `fimestudo` (FOLLOW), devolve lista vazia (`ε`). Caso contrário, chama `cmd()` e liga o resto da lista em `prox` |
+| 4 a 8 `cmd → decl \| atrib \| escrita \| cond \| laco` | `cmd()` | `switch` no token atual: `inteiro`/`real` → `decl()`, `id` → `atrib()`, `zoltraak` → `escrita()`, `se` → `cond()`, `estude` → `laco()`. Qualquer outro token: erro "esperado um comando" |
 | 9, 10, 11 `decl → tipo id ;` e `tipo` | `decl()` | O `tipo` é lido dentro de `decl()`: o token `inteiro` ou `real` já foi escolhido por `cmd()`, então só é guardado em `op` e consumido. Depois `casar(T_ID)` e `casar(T_PONTO_VIRGULA)` |
 | 12 `atrib → id := expr ;` | `atrib()` | `casar(T_ID)`, `casar(T_ATRIB)`, `expr()`, `casar(T_PONTO_VIRGULA)` |
-| 13, 14, 15 `escrita → escreva arg ;` e `arg` | `escrita()` | Depois de `escreva`, se o token é `texto` usa a produção 14; senão, usa a 15 e chama `expr()`. Fecha com `casar(T_PONTO_VIRGULA)` |
+| 13, 14, 15 `escrita → zoltraak arg ;` e `arg` | `escrita()` | Depois de `zoltraak`, se o token é `texto` usa a produção 14; senão, usa a 15 e chama `expr()`. Fecha com `casar(T_PONTO_VIRGULA)` |
 | 16, 17, 18 `cond` e `senao_opc` | `cond()` | `casar(T_SE)`, `rel()`, `casar(T_ENTAO)`, `cmds()`. Se o token é `senao`, usa a produção 17 (consome e chama `cmds()`); senão, usa `ε` (18). Fecha com `casar(T_FIMSE)` |
-| 19 `laco → enquanto rel faca cmds fimenquanto` | `laco()` | `casar(T_ENQUANTO)`, `rel()`, `casar(T_FACA)`, `cmds()`, `casar(T_FIMENQUANTO)` |
+| 19 `laco → estude rel faca cmds fimestudo` | `laco()` | `casar(T_ENQUANTO)`, `rel()`, `casar(T_FACA)`, `cmds()`, `casar(T_FIMENQUANTO)` |
 | 20 a 26 `rel → expr oprel expr` e `oprel` | `rel()` | Chama `expr()`, confere se o token é um dos seis operadores relacionais (`oprel`), consome e chama `expr()` de novo. Se não for, erro "esperado um operador relacional" |
 | 27 `expr → termo expr'` | `expr()` | Chama `termo()` e passa o resultado a `expr_linha()` |
 | 28, 29, 30 `expr'` | `expr_linha(esq)` | Se o token é `+` ou `-`, lê o operador, chama `termo()` e repete; senão devolve `esq` (`ε`). Recebe o que já foi lido à esquerda, então a árvore fica associativa à esquerda |
@@ -221,6 +221,6 @@ Funções de apoio:
 
 Três pontos em que o código se afasta da tabela de forma intencional:
 
-- **`cmds` e o fim do arquivo.** Pela tabela, `M[cmds, $]` é vazio. No código, `cmds()` também devolve lista vazia quando o token é `T_EOF`. Com isso o erro é reportado por `casar`, na função que esperava um `fim` ou `fimse`, com a mensagem mais útil "esperado 'fimse', mas o arquivo terminou" (teste 11).
+- **`cmds` e o fim do arquivo.** Pela tabela, `M[cmds, $]` é vazio. No código, `cmds()` também devolve lista vazia quando o token é `T_EOF`. Com isso o erro é reportado por `casar`, na função que esperava um `fimjornada` ou `fimse`, com a mensagem mais útil "esperado 'fimse', mas o arquivo terminou" (teste 11).
 - **Parênteses não geram nó.** `fator → ( expr )` devolve a árvore de `expr` sem nó próprio. A precedência já está na forma da árvore.
 - **Parada no primeiro erro.** Depois de um erro, a flag `erro` faz todas as funções devolverem `NULL` até `analisar_sintatico`. Não há recuperação de erros.
