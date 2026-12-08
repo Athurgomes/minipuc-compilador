@@ -480,7 +480,11 @@ static void imprimir_no(const No *n, int nivel)
         printf("NUM_INT %.0f\n", n->valor);
         break;
     case N_NUM_REAL:
-        printf("NUM_REAL %g\n", n->valor);
+        /* %g mostraria 2.0 como "2", igual a um inteiro; força o ".0" */
+        if (n->valor == (long)n->valor)
+            printf("NUM_REAL %.1f\n", n->valor);
+        else
+            printf("NUM_REAL %g\n", n->valor);
         break;
     case N_ID:
         printf("ID %s\n", n->nome);
