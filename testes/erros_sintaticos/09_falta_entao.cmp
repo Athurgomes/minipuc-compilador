@@ -1,7 +1,7 @@
-inicio
+jornada
 inteiro x ;
 x := 10 ;
 se x > 5
-escreva "maior" ;
+zoltraak "maior" ;
 fimse
-fim
+fimjornada

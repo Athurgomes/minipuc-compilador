@@ -1,18 +1,18 @@
-inicio
+jornada
 inteiro n ;
 inteiro f ;
 inteiro i ;
 n := 5 ;
 f := 1 ;
 i := 1 ;
-enquanto i <= n faca
+estude i <= n faca
 f := f * i ;
 se i = n entao
-escreva "Fatorial:" ;
-escreva f ;
+zoltraak "Fatorial:" ;
+zoltraak f ;
 senao
-escreva i ;
+zoltraak i ;
 fimse
 i := i + 1 ;
-fimenquanto
-fim
+fimestudo
+fimjornada

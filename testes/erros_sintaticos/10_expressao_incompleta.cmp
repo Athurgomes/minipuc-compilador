@@ -1,4 +1,4 @@
-inicio
+jornada
 inteiro x ;
 x := 2 + ;
-fim
+fimjornada

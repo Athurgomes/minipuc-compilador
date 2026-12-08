@@ -1,5 +1,5 @@
-inicio
+jornada
 inteiro z ;
 z := 0 ;
-escreva 10 / z ;
-fim
+zoltraak 10 / z ;
+fimjornada

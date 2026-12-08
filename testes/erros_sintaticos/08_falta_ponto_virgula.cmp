@@ -1,5 +1,5 @@
-inicio
+jornada
 inteiro x ;
 x := 10
-escreva x ;
-fim
+zoltraak x ;
+fimjornada
