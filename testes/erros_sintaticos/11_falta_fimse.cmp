@@ -1,0 +1,5 @@
+inicio
+inteiro x ;
+x := 10 ;
+se x > 5 entao
+escreva x ;

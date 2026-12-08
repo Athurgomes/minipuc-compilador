@@ -1,0 +1,5 @@
+inicio
+inteiro x ;
+x := 10
+escreva x ;
+fim

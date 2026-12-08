@@ -1,0 +1,7 @@
+inicio
+inteiro x ;
+x := 10 ;
+se x > 5
+escreva "maior" ;
+fimse
+fim
