@@ -39,18 +39,18 @@ static void avancar(void)
 static const char *simbolo(TipoToken t)
 {
     switch (t) {
-    case T_INICIO:        return "inicio";
-    case T_FIM:           return "fim";
+    case T_INICIO:        return "jornada";
+    case T_FIM:           return "fimjornada";
     case T_INTEIRO:       return "inteiro";
     case T_REAL:          return "real";
-    case T_ESCREVA:       return "escreva";
+    case T_ESCREVA:       return "zoltraak";
     case T_SE:            return "se";
     case T_ENTAO:         return "entao";
     case T_SENAO:         return "senao";
     case T_FIMSE:         return "fimse";
-    case T_ENQUANTO:      return "enquanto";
+    case T_ENQUANTO:      return "estude";
     case T_FACA:          return "faca";
-    case T_FIMENQUANTO:   return "fimenquanto";
+    case T_FIMENQUANTO:   return "fimestudo";
     case T_ATRIB:         return ":=";
     case T_MAIS:          return "+";
     case T_MENOS:         return "-";
@@ -159,7 +159,7 @@ static No *atrib(void)
     return erro ? NULL : n;
 }
 
-/* escrita → escreva arg ;      (arg → texto | expr) */
+/* escrita → zoltraak arg ;      (arg → texto | expr) */
 static No *escrita(void)
 {
     No *n = novo_no(N_ESCREVA, atual()->linha);
@@ -226,7 +226,7 @@ static No *cond(void)
     return erro ? NULL : n;
 }
 
-/* laco → enquanto rel faca cmds fimenquanto */
+/* laco → estude rel faca cmds fimestudo */
 static No *laco(void)
 {
     No *n = novo_no(N_ENQUANTO, atual()->linha);
@@ -261,7 +261,7 @@ static No *cmd(void)
 }
 
 /* cmds → cmd cmds | ε
-   Vira ε quando o token está no FOLLOW: fim, senao, fimse, fimenquanto, EOF. */
+   Vira ε quando o token está no FOLLOW: fimjornada, senao, fimse, fimestudo, EOF. */
 static No *cmds(void)
 {
     No *primeiro;
@@ -284,8 +284,8 @@ static No *cmds(void)
     return erro ? NULL : primeiro;
 }
 
-/* programa → inicio cmds fim
-   Depois do fim, só pode vir o fim do arquivo. */
+/* programa → jornada cmds fimjornada
+   Depois de fimjornada, só pode vir o fim do arquivo. */
 static No *programa(void)
 {
     No *n = novo_no(N_PROGRAMA, atual()->linha);

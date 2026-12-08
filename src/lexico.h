@@ -5,8 +5,9 @@
 
 typedef enum {
     /* palavras reservadas */
-    T_INICIO, T_FIM, T_INTEIRO, T_REAL, T_ESCREVA, T_SE, T_ENTAO, T_SENAO,
-    T_FIMSE, T_ENQUANTO, T_FACA, T_FIMENQUANTO,
+    T_INICIO /* jornada */, T_FIM /* fimjornada */, T_INTEIRO, T_REAL,
+    T_ESCREVA /* zoltraak */, T_SE, T_ENTAO, T_SENAO, T_FIMSE,
+    T_ENQUANTO /* estude */, T_FACA, T_FIMENQUANTO /* fimestudo */,
     /* valores */
     T_ID, T_NUM_INT, T_NUM_REAL, T_TEXTO,
     /* operadores */

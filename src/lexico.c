@@ -15,11 +15,11 @@ typedef struct {
 } Entrada;
 
 static const Entrada tabela[] = {
-    {"inicio", T_INICIO}, {"fim", T_FIM}, {"inteiro", T_INTEIRO},
-    {"real", T_REAL}, {"escreva", T_ESCREVA}, {"se", T_SE},
+    {"jornada", T_INICIO}, {"fimjornada", T_FIM}, {"inteiro", T_INTEIRO},
+    {"real", T_REAL}, {"zoltraak", T_ESCREVA}, {"se", T_SE},
     {"entao", T_ENTAO}, {"senao", T_SENAO}, {"fimse", T_FIMSE},
-    {"enquanto", T_ENQUANTO}, {"faca", T_FACA},
-    {"fimenquanto", T_FIMENQUANTO},
+    {"estude", T_ENQUANTO}, {"faca", T_FACA},
+    {"fimestudo", T_FIMENQUANTO},
     {":=", T_ATRIB}, {"+", T_MAIS}, {"-", T_MENOS}, {"*", T_MULT},
     {"/", T_DIV}, {"<", T_MENOR}, {">", T_MAIOR}, {"<=", T_MENOR_IGUAL},
     {">=", T_MAIOR_IGUAL}, {"=", T_IGUAL}, {"<>", T_DIFERENTE},
