@@ -1,0 +1,9 @@
+# binários
+*.exe
+*.o
+minipuc
+
+# arquivos locais (não vão para o repositório)
+docs_internas/
+.claude/
+.vscode/
