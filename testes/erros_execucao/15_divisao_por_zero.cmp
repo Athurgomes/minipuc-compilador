@@ -1,0 +1,5 @@
+inicio
+inteiro z ;
+z := 0 ;
+escreva 10 / z ;
+fim
