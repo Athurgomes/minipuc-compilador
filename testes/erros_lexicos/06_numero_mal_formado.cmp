@@ -1,0 +1,6 @@
+jornada
+inteiro x;
+real y;
+x := 1c;
+y := 3.;
+fimjornada

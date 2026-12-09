@@ -1,0 +1,13 @@
+jornada
+inteiro a;
+inteiro b;
+real r;
+a := 7;
+b := -2;
+zoltraak a / 2;
+r := a / 2.0;
+zoltraak r;
+zoltraak a * b;
+r := a / 2;
+zoltraak r;
+fimjornada

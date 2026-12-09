@@ -1,0 +1,7 @@
+jornada
+inteiro x;
+x := 10 $ 2;
+zoltraak "ação";
+x := x # 1;
+zoltraak x õ;
+fimjornada

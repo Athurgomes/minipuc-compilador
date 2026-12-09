@@ -1,0 +1,17 @@
+//Calcula a média de um aluno//
+jornada
+    real n1;
+    real   n2;
+    real media;
+
+    n1 := 7.5;
+    n2    :=    5.0;      //espaços sobrando de propósito//
+    media := (n1 + n2) / 2;       //média simples//
+    zoltraak "Média:";
+    zoltraak media;
+	se media >= 6 entao
+        zoltraak "Aprovado";
+    senao
+        zoltraak "Reprovado";
+    fimse
+fimjornada
