@@ -138,6 +138,7 @@ Comece por `docs_externo/00_LEIA_PRIMEIRO.md`.
 | `03_PARTE_CAIO.md` | O que o Caio implementa sobre o que o Arthur deixou |
 | `04_TESTES.md` | Os testes da pasta `testes/`, o que cada um contém e a saída esperada |
 | `05_PASSAGEM_ARTHUR_PARA_CAIO.md` | Relatório de passagem do Arthur para o Caio |
+| `GUIA_ESTUDO_ARTHUR.md` | Guia de estudo do analisador sintático e do interpretador |
 | `GRAMATICA.md` | Gramática livre de contexto, FIRST/FOLLOW e tabela LL(1) |
 | `ROTEIRO_DA_DUPLA.md` | Roteiro do trabalho: requisitos, linguagem e arquitetura |
 | `prints/` | Capturas de tela da execução, separadas por fase |
