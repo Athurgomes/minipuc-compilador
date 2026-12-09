@@ -111,9 +111,9 @@ O script executa cada `.cmp` das pastas de `testes/` e compara o código de saí
 | `testes/erros_semanticos/` | 4 |
 | `testes/erros_execucao/` | 5 |
 
-Resultado da execução dos testes da parte do Arthur:
+Resultado da execução dos 15 testes:
 
-![Resultado de rodar_testes.bat](docs_externo/prints/testes/rodar_testes_parte_arthur.png)
+![Resultado de rodar_testes.bat](docs_externo/prints/testes/rodar_testes_completo.png)
 
 ## Estrutura do repositório
 
@@ -147,6 +147,6 @@ Comece por `docs_externo/00_LEIA_PRIMEIRO.md`.
 
 ## Estado atual
 
-- Fases 3 (sintática) e 5 (execução) prontas.
-- Fases 1 (pré-processamento), 2 (léxica) e 4 (semântica) são provisórias (stubs), até a etapa do Caio.
-- 7 dos 15 testes previstos estão criados, e todos passam.
+- As 5 fases estão implementadas: pré-processamento, léxica e semântica (Caio); sintática e execução (Arthur).
+- Os 15 testes estão criados, e todos passam (`Total: 15 OK, 0 FALHOU`).
+- O relatório ABNT está completo em `docs_externo/relatorio/Relatorio_MiniPUC.pdf`; falta só o link do vídeo (seção 10).
