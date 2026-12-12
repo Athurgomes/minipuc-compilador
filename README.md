@@ -121,29 +121,18 @@ Resultado da execução dos 15 testes:
 .
 ├── src/                    código em C (uma fase por arquivo, e main.c)
 ├── testes/                 programas .cmp separados pelo resultado esperado
-├── docs_externo/           contratos, guias, gramática, prints e relatório
+├── docs_externo/           gramática, prints e relatório
 ├── compilar.bat            gera o minipuc.exe
 └── rodar_testes.bat        roda os testes e confere os códigos de saída
 ```
 
 ## Documentação
 
-Comece por `docs_externo/00_LEIA_PRIMEIRO.md`.
-
 | Arquivo | Para que serve |
 |---------|----------------|
-| `00_LEIA_PRIMEIRO.md` | Visão geral, ordem de leitura e mapa dos arquivos (comece aqui) |
-| `01_CONTRATOS.md` | Interface de cada fase, formatos de saída e códigos de saída |
-| `02_PARTE_ARTHUR.md` | O que o Arthur implementou, incluindo os stubs das fases do Caio |
-| `03_PARTE_CAIO.md` | O que o Caio implementa sobre o que o Arthur deixou |
-| `04_TESTES.md` | Os testes da pasta `testes/`, o que cada um contém e a saída esperada |
-| `05_PASSAGEM_ARTHUR_PARA_CAIO.md` | Relatório de passagem do Arthur para o Caio |
-| `GUIA_ESTUDO_ARTHUR.md` | Guia de estudo do analisador sintático e do interpretador |
-| `GRAMATICA.md` | Gramática livre de contexto, FIRST/FOLLOW e tabela LL(1) |
-| `ROTEIRO_DA_DUPLA.md` | Roteiro do trabalho: requisitos, linguagem e arquitetura |
-| `prints/` | Capturas de tela da execução, separadas por fase |
-| `ferramentas/print_terminal.py` | Gera um PNG com aparência de terminal a partir da saída de um comando |
-| `relatorio/` | Relatório no padrão ABNT: `relatorio.html` e `gerar_pdf.bat`, que gera `Relatorio_MiniPUC.pdf` |
+| `docs_externo/GRAMATICA.md` | Gramática livre de contexto, FIRST/FOLLOW e tabela LL(1) |
+| `docs_externo/relatorio/Relatorio_MiniPUC.pdf` | Relatório no padrão ABNT |
+| `docs_externo/prints/` | Capturas de tela da execução, separadas por fase |
 
 ## Estado atual
 
